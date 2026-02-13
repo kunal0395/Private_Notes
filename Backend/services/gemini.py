@@ -1,15 +1,13 @@
-from google import genai
+import google.generativeai as genai
 import os
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-def summarize_text(text: str) -> str:
+def summarize_text(text: str):
     try:
-        response = client.models.generate_content(
-            model="models/gemini-flash-lite-latest",
-            contents=text
-        )
-        return response.text.strip()
-    except Exception as e:
-        # print(e)
-        return ""
+        model = genai.GenerativeModel("gemini-flash-lite-latest")
+        prompt = f"Please provide a concise summary of the following text The summary should be Short 3–5 bullet points or a short paragraph Based only on the note content:\n\n{text}"
+        response = model.generate_content(prompt)
+        return response.text
+    except Exception:
+        return "Summary is temporarily unavailable."
