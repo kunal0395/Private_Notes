@@ -10,7 +10,6 @@ const NoteApp = () => {
   const { noteId } = useParams();
   const textareaRef = useRef(null);
   const isUnlockingRef = useRef(false);
-
   const [note, setNote] = useState("");
   const [isLocked, setIsLocked] = useState(Boolean(noteId));
   const [loading, setLoading] = useState(false);
@@ -82,8 +81,6 @@ const NoteApp = () => {
         window.history.replaceState(null, "", `/${code}`);
 
         toast.success("Note created");
-      } else {
-        toast.info("Note updated");
       }
     } catch {
       toast.error("Failed to save note");
